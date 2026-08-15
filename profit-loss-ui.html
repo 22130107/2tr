@@ -32,6 +32,7 @@
     body {
       height: 100%;
       margin: 0;
+      overflow: hidden;
       background: var(--app-bg);
       color: var(--text);
       font-family: Roboto, Arial, sans-serif;
@@ -41,7 +42,7 @@
     }
 
     .terminal {
-      min-height: 100vh;
+      height: 100vh;
       display: grid;
       grid-template-rows: auto auto 1fr auto;
       background: var(--app-bg);
@@ -115,9 +116,10 @@
     }
 
     .content {
-      overflow: hidden;
+      overflow: auto;
       display: flex;
       flex-direction: column;
+      min-height: 0;
     }
 
     .ctx-menu {
