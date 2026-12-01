@@ -285,9 +285,11 @@
     }
 
     .code {
-      color: var(--red);
       font-weight: 400;
     }
+
+    tbody td.red { color: var(--red); }
+    tbody td.green { color: var(--green); }
 
     .footer {
       display: grid;
@@ -864,7 +866,7 @@
     })();
 
     (function () {
-      var signCols = [6, 10];
+      var signCols = [0, 6, 10];
       var table = document.querySelector('.table-shell table');
 
       function parseNum(text) {
@@ -882,6 +884,10 @@
           Array.prototype.forEach.call(row.cells, function (cell, i) {
             cell.classList.remove('red', 'green');
             if (signCols.indexOf(i) === -1) return;
+            if (i === 0) {
+              if (cell.textContent.trim() && cls) cell.classList.add(cls);
+              return;
+            }
             var n = parseNum(cell.textContent);
             if (n !== null && n !== 0 && cls) cell.classList.add(cls);
           });
