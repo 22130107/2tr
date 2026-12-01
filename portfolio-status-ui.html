@@ -877,11 +877,13 @@
 
       function colorCells() {
         Array.prototype.forEach.call(table.tBodies[0].rows, function (row) {
+          var lailo = parseNum(row.cells[10]?.textContent);
+          var cls = (lailo !== null && lailo !== 0) ? (lailo < 0 ? 'red' : 'green') : null;
           Array.prototype.forEach.call(row.cells, function (cell, i) {
             cell.classList.remove('red', 'green');
             if (signCols.indexOf(i) === -1) return;
             var n = parseNum(cell.textContent);
-            if (n !== null && n !== 0) cell.classList.add(n < 0 ? 'red' : 'green');
+            if (n !== null && n !== 0 && cls) cell.classList.add(cls);
           });
         });
       }
@@ -949,9 +951,10 @@
           var mv = parseNum(row.cells[7]?.textContent);     // Giá TT
           var tnavg = parseNum(row.cells[12]?.textContent); // Giá TBTN
 
-          var value = (qty !== null && avg !== null) ? qty * avg : 0;
-          var marval = (qty !== null && mv !== null) ? qty * mv : 0;
-          var tnval = (qty !== null && tnavg !== null) ? qty * tnavg : 0;
+          var PRICE_MULTIPLIER = 1000;
+          var value = (qty !== null && avg !== null) ? Math.round(qty * avg * PRICE_MULTIPLIER) : 0;
+          var marval = (qty !== null && mv !== null) ? Math.round(qty * mv * PRICE_MULTIPLIER) : 0;
+          var tnval = (qty !== null && tnavg !== null) ? Math.round(qty * tnavg * PRICE_MULTIPLIER) : 0;
 
           row.cells[6].textContent = fmtMoney(value);    // Giá Trị
           row.cells[8].textContent = fmtMoney(marval);   // Giá Trị TT
